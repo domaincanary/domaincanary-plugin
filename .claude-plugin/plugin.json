@@ -1,0 +1,19 @@
+{
+  "name": "domaincanary",
+  "version": "1.0.0",
+  "description": "Check a domain's SPF, DKIM and DMARC records, build an SPF record, explain a bounce and read a DMARC aggregate report.",
+  "author": {
+    "name": "Final Dynamics LLC",
+    "email": "contact@domaincanary.com",
+    "url": "https://domaincanary.com"
+  },
+  "homepage": "https://domaincanary.com/guides/check-your-domain-from-chatgpt-or-claude",
+  "repository": "https://github.com/domaincanary/domaincanary-plugin",
+  "license": "MIT",
+  "keywords": ["dmarc", "spf", "dkim", "email authentication", "dns", "bounce"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://domaincanary.com/guides/check-your-domain-from-chatgpt-or-claude",
+  "supportUrl": "https://domaincanary.com/about",
+  "privacyPolicyUrl": "https://domaincanary.com/privacy",
+  "termsOfServiceUrl": "https://domaincanary.com/terms"
+}

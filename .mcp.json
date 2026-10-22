@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "domaincanary": {
+      "type": "http",
+      "url": "https://domaincanary.com/mcp"
+    }
+  }
+}
