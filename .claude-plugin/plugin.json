@@ -1,7 +1,7 @@
 {
   "name": "domaincanary",
   "version": "1.0.0",
-  "description": "Check a domain's SPF, DKIM and DMARC records, build an SPF record, explain a bounce and read a DMARC aggregate report.",
+  "description": "Check a domain's SPF, DKIM and DMARC records, build an SPF record, find out what a bounce means and read a DMARC aggregate report.",
   "author": {
     "name": "Final Dynamics LLC",
     "email": "contact@domaincanary.com",

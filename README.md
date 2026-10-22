@@ -1,9 +1,10 @@
 # DomainCanary for Claude
 
 Check a domain's SPF, DKIM and DMARC records from Claude, build an SPF record, find out what a
-bounce means, and read a DMARC aggregate report. This plugin connects Claude to the DomainCanary
-server at `https://domaincanary.com/mcp`. Its skill gives Claude instructions for when to use
-each tool. You don't need an account, and there's no key or token in the plugin.
+bounce means, and read a DMARC aggregate report. This plugin connects Claude to the server that
+[DomainCanary](https://domaincanary.com) runs at `https://domaincanary.com/mcp`. It also adds a
+skill with instructions that Claude follows to pick the right tool for each question. You don't
+need an account, and there's no key or token in the plugin.
 
 ## Install
 
@@ -19,7 +20,7 @@ Then ask something like "check the email authentication on example.com".
 ## What it does
 
 - `check_domain`: ask for a check on a domain and you get its live DMARC, SPF and DKIM records, what's wrong with each, and the exact records to publish.
-- `build_spf`: list the services that send your mail and you get one SPF record for all of them, with its count of DNS lookups against the limit of ten.
+- `build_spf`: list the services that send your mail and you get one SPF record for all of them, and how many of the ten allowed DNS lookups it uses.
 - `explain_bounce`: paste a bounce or an SMTP error and you get what the receiving server refused, what to change and when the bounces stop.
 - `analyze_report`: paste the XML of a DMARC aggregate report and you see which senders passed and which failed.
 
@@ -36,8 +37,8 @@ its check needs:
 - `analyze_report`: the report XML you pasted.
 
 For a domain check or an SPF record, the server looks up the domain's records in public DNS.
-Nothing you send is written to a database, to disk or to a log. The full account is in the
-[privacy policy](https://domaincanary.com/privacy#the-connector-for-chatgpt-codex-and-claude).
+We don't write anything you send to a database, to disk or to a log. You can read the full
+details in the [privacy policy](https://domaincanary.com/privacy#the-connector-for-chatgpt-codex-and-claude).
 
 ## Help
 
