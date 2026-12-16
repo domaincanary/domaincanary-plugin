@@ -6,17 +6,6 @@ bounce means, and read a DMARC aggregate report. This plugin connects Claude to 
 skill with instructions that Claude follows to pick the right tool for each question. You don't
 need an account, and there's no key or token in the plugin.
 
-## Install
-
-In Claude Code, add this repository as a marketplace, then install the plugin:
-
-```sh
-claude plugin marketplace add domaincanary/domaincanary-plugin
-claude plugin install domaincanary@domaincanary
-```
-
-Then ask something like "check the email authentication on example.com".
-
 ## What it does
 
 - `check_domain`: ask for a check on a domain and you get its live DMARC, SPF and DKIM records, what's wrong with each, and the exact records to publish.
@@ -42,7 +31,7 @@ details in the [privacy policy](https://domaincanary.com/privacy#the-connector-f
 
 ## Help
 
-The guide at https://domaincanary.com/guides/check-your-domain-from-chatgpt-or-claude shows the
+The [guide](https://domaincanary.com/guides/check-your-domain-from-chatgpt-or-claude) shows the
 tools at work. Questions go to contact@domaincanary.com.
 
 ## Licence

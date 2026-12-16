@@ -5,8 +5,8 @@ description: Use when someone asks whether a domain's SPF, DKIM or DMARC records
 
 # Check a domain's email authentication
 
-Use the DomainCanary tools when mail from a domain bounces or fails authentication. Each answer
-links to a page on domaincanary.com with the full explanation, so pass that link on.
+Use the DomainCanary tools when mail from a domain bounces or fails authentication. Include the
+tool's reference to the full explanation in your reply.
 
 ## check_domain: is this domain set up right?
 
@@ -15,8 +15,8 @@ mail fails DMARC, SPF or DKIM, or which records to publish. Pass the domain name
 address or an IP address. If they know the DKIM selector (the `s=` value in a DKIM-Signature
 header), pass it too. Leave it out and the tool tries the common ones.
 
-Example: "Is the email authentication on example.com OK?" Call `check_domain` with
-`{"domain": "example.com"}`. Start your answer with the DMARC findings, then SPF, then DKIM, and
+Example: "Is the email authentication on `<domain>` OK?" Call `check_domain` with
+`{"domain": "<domain>"}`. Start your answer with the DMARC findings, then SPF, then DKIM, and
 give the exact records the result says to publish.
 
 ## build_spf: one SPF record for every sender
@@ -27,26 +27,26 @@ IP addresses. Pass the domain when you know it, so the new record keeps the send
 the published one.
 
 Example: "We send from Google Workspace and Mailchimp. What SPF record do we need for
-example.com?" Call `build_spf` with
-`{"senders": ["Google Workspace", "Mailchimp"], "domain": "example.com"}`. Give them the record
+`<domain>`?" Call `build_spf` with
+`{"senders": ["Google Workspace", "Mailchimp"], "domain": "<domain>"}`. Give them the record
 and its count of DNS lookups against the limit of ten.
 
 ## explain_bounce: what does this bounce mean?
 
-Call it when someone pastes a bounce message, an SMTP reply such as `550 5.7.26`, or an
+Call it when someone pastes a bounce message, an SMTP reply such as `550`, or an
 Authentication-Results header. Pass the text as they pasted it. If it runs past 4,000
 characters, pass the lines with the error code and the reason. This tool reads no DNS.
 
-Example: "What does 550 5.7.515 Access denied mean?" Call `explain_bounce` with
-`{"text": "550 5.7.515 Access denied, sending domain does not meet the required authentication level"}`.
+Example: "What does 550 Access denied mean?" Call `explain_bounce` with
+`{"text": "550 Access denied, sending domain does not meet the required authentication level"}`.
 Tell them what the receiving server refused, what to change and when the bounces stop.
 
 ## analyze_report: which senders failed?
 
 Call it when someone has a DMARC aggregate report, the XML file that Google, Yahoo and other
 receivers email to the address in a domain's `rua` tag. Pass the XML as text, from `<feedback>`
-to `</feedback>`, in `report_xml`. If they only have the .gz or .zip, ask them to unzip it and
-paste the XML.
+to `</feedback>`, in `report_xml`. If the report is compressed, ask them to extract the XML and
+paste the text.
 
 Example: "Which senders failed in this report? <feedback>...</feedback>" Call `analyze_report`
 with `{"report_xml": "<feedback>...</feedback>"}`. List the sending IP addresses that failed, with
